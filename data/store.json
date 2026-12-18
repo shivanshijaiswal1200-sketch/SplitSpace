@@ -1,0 +1,416 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Aarav Mehta",
+      "email": "demo@splitspace.local",
+      "passwordHash": "0a68c2cf578525435f61fa2ec329b42418e8778d619777fd3520d03ec7e6fb9d",
+      "role": "member",
+      "verified": true,
+      "plan": "free",
+      "profile": {
+        "age": 23,
+        "occupation": "Product designer",
+        "org": "NID Ahmedabad",
+        "budget": 22000,
+        "location": "Koramangala",
+        "sleep": "early",
+        "clean": "high",
+        "food": "vegetarian",
+        "smoking": "no",
+        "guests": "sometimes",
+        "noise": "quiet",
+        "drinking": "no",
+        "name": "Aarav Mehta"
+      }
+    },
+    {
+      "id": "u2",
+      "name": "Maya Iyer",
+      "email": "maya@example.com",
+      "passwordHash": "161279cbf07dd2b1295431d276826a5d7ee713536d8ec108fff646c0b4b1f42e",
+      "role": "member",
+      "verified": true,
+      "plan": "plus",
+      "profile": {
+        "age": 24,
+        "occupation": "Software engineer",
+        "org": "Razorpay",
+        "budget": 24000,
+        "location": "Koramangala",
+        "sleep": "early",
+        "clean": "high",
+        "food": "vegetarian",
+        "smoking": "no",
+        "guests": "sometimes",
+        "noise": "quiet",
+        "drinking": "no"
+      }
+    },
+    {
+      "id": "u3",
+      "name": "Kabir Shah",
+      "email": "kabir@example.com",
+      "passwordHash": "161279cbf07dd2b1295431d276826a5d7ee713536d8ec108fff646c0b4b1f42e",
+      "role": "member",
+      "verified": false,
+      "plan": "free",
+      "profile": {
+        "age": 25,
+        "occupation": "Architect",
+        "org": "Studio North",
+        "budget": 19000,
+        "location": "Indiranagar",
+        "sleep": "late",
+        "clean": "medium",
+        "food": "anything",
+        "smoking": "no",
+        "guests": "often",
+        "noise": "moderate",
+        "drinking": "no"
+      }
+    },
+    {
+      "id": "u4",
+      "name": "Isha Kapoor",
+      "email": "isha@example.com",
+      "passwordHash": "161279cbf07dd2b1295431d276826a5d7ee713536d8ec108fff646c0b4b1f42e",
+      "role": "member",
+      "verified": true,
+      "plan": "free",
+      "profile": {
+        "age": 22,
+        "occupation": "Graduate student",
+        "org": "Christ University",
+        "budget": 18000,
+        "location": "HSR Layout",
+        "sleep": "early",
+        "clean": "high",
+        "food": "vegetarian",
+        "smoking": "no",
+        "guests": "rarely",
+        "noise": "quiet",
+        "drinking": "no"
+      }
+    },
+    {
+      "id": "admin",
+      "name": "SplitSpace Admin",
+      "email": "admin@splitspace.local",
+      "passwordHash": "faec55e68d8f9d5300025b178acf1d2fae1d1621f0372505faaedd71c5085e28",
+      "role": "admin",
+      "verified": true,
+      "plan": "plus",
+      "profile": {
+        "drinking": "no"
+      }
+    },
+    {
+      "id": "e8dfef86-d9ac-45a2-9e76-3a90ba94492a",
+      "name": "Shivanshi Jaiswal",
+      "email": "shivanshijaiswal1200@gmail.com",
+      "passwordHash": "7202e38f83ac75fff9566941d93b178c:03df8baf8f9341684c4410c9c2ce62b49b76c0949422f5918f91a0224ea61487",
+      "role": "member",
+      "verified": false,
+      "plan": "free",
+      "profile": {
+        "drinking": "no"
+      }
+    }
+  ],
+  "listings": [
+    {
+      "id": "p1",
+      "title": "Sunlit room in a design-led home",
+      "type": "Private room",
+      "location": "Koramangala, Bengaluru",
+      "rent": 18500,
+      "deposit": 37000,
+      "utilities": 1800,
+      "rooms": 1,
+      "verified": true,
+      "status": "approved",
+      "owner": "Ananya Rao",
+      "ownerVerified": true,
+      "photo": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85",
+      "tags": [
+        "Furnished",
+        "Balcony",
+        "Move-in ready"
+      ],
+      "description": "A calm, sun-filled home with thoughtful shared spaces, excellent natural light and a lovely balcony. Walkable to cafes and the metro.",
+      "propertyVerified": true,
+      "ownerUserId": null
+    },
+    {
+      "id": "p2",
+      "title": "A slower kind of city living",
+      "type": "Shared room",
+      "location": "Indiranagar, Bengaluru",
+      "rent": 12500,
+      "deposit": 25000,
+      "utilities": 1400,
+      "rooms": 2,
+      "verified": true,
+      "status": "approved",
+      "owner": "Dev Menon",
+      "ownerVerified": true,
+      "photo": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+      "tags": [
+        "Quiet street",
+        "Workspace",
+        "AC"
+      ],
+      "description": "A bright shared apartment tucked just off 100 Feet Road, with a dedicated work nook and a relaxed, respectful household.",
+      "propertyVerified": true,
+      "ownerUserId": null
+    },
+    {
+      "id": "p3",
+      "title": "The garden-facing studio room",
+      "type": "PG",
+      "location": "HSR Layout, Bengaluru",
+      "rent": 16000,
+      "deposit": 20000,
+      "utilities": 0,
+      "rooms": 1,
+      "verified": true,
+      "status": "approved",
+      "owner": "Nisha Living",
+      "ownerVerified": true,
+      "photo": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85",
+      "tags": [
+        "Meals included",
+        "Garden",
+        "Housekeeping"
+      ],
+      "description": "A well-run boutique PG with home-style meals, garden access, regular housekeeping and secure entry.",
+      "propertyVerified": true,
+      "ownerUserId": null
+    },
+    {
+      "id": "p4",
+      "title": "Room in a modern 3BHK",
+      "type": "Apartment",
+      "location": "Whitefield, Bengaluru",
+      "rent": 21000,
+      "deposit": 42000,
+      "utilities": 2100,
+      "rooms": 1,
+      "verified": false,
+      "status": "pending",
+      "owner": "Rohan K.",
+      "photo": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+      "tags": [
+        "New listing",
+        "Pool",
+        "Gym"
+      ],
+      "description": "Spacious apartment close to the tech parks, with a shared pool and gym.",
+      "propertyVerified": false,
+      "ownerUserId": null
+    }
+  ],
+  "interests": [
+    {
+      "id": "i1",
+      "from": "u1",
+      "to": "u2",
+      "status": "mutual"
+    },
+    {
+      "id": "b1335d32-34fa-4ed3-acb0-623ec135a6eb",
+      "from": "u4",
+      "to": "u1",
+      "status": "pending"
+    }
+  ],
+  "household": {
+    "id": "h1",
+    "name": "The Fern House",
+    "propertyId": "p1",
+    "members": [
+      "u1",
+      "u2",
+      "u3"
+    ],
+    "rent": 55500,
+    "dueDay": 3
+  },
+  "expenses": [
+    {
+      "id": "e1",
+      "title": "November rent",
+      "category": "Rent",
+      "amount": 55500,
+      "paidBy": "u1",
+      "method": "equal",
+      "createdAt": "2026-11-03",
+      "shares": {
+        "u1": 18500,
+        "u2": 18500,
+        "u3": 18500
+      },
+      "householdId": "h1"
+    },
+    {
+      "id": "e2",
+      "title": "Wi-Fi · quarterly",
+      "category": "Wi-Fi",
+      "amount": 2400,
+      "paidBy": "u2",
+      "method": "equal",
+      "createdAt": "2026-11-12",
+      "shares": {
+        "u1": 800,
+        "u2": 800,
+        "u3": 800
+      },
+      "householdId": "h1"
+    },
+    {
+      "id": "e3",
+      "title": "Weekly groceries",
+      "category": "Groceries",
+      "amount": 3650,
+      "paidBy": "u3",
+      "method": "equal",
+      "createdAt": "2026-11-18",
+      "shares": {
+        "u1": 1217,
+        "u2": 1217,
+        "u3": 1216
+      },
+      "householdId": "h1"
+    }
+  ],
+  "payments": [
+    {
+      "id": "r1",
+      "userId": "u1",
+      "amount": 18500,
+      "period": "December 2026",
+      "status": "paid",
+      "householdId": "h1"
+    },
+    {
+      "id": "r2",
+      "userId": "u2",
+      "amount": 18500,
+      "period": "December 2026",
+      "status": "acknowledged",
+      "householdId": "h1"
+    },
+    {
+      "id": "r3",
+      "userId": "u3",
+      "amount": 18500,
+      "period": "December 2026",
+      "status": "overdue",
+      "householdId": "h1"
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "version": 1,
+      "status": "active",
+      "terms": {
+        "notice": 30,
+        "guests": "Give the household a heads-up before overnight guests.",
+        "cleaning": "Rotate kitchen and bathroom weekly.",
+        "exit": "Settle shared balances before move-out."
+      },
+      "acceptances": {
+        "u1": "2026-10-01",
+        "u2": "2026-10-01",
+        "u3": "2026-10-02"
+      },
+      "householdId": "h1"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "2d1834fe-6f59-40dc-8699-089a6670eae5",
+      "userId": "u1",
+      "title": "Roommate request",
+      "body": "Isha Kapoor would like to connect.",
+      "date": "2026-12-17T17:29:50.851Z",
+      "read": false
+    },
+    {
+      "id": "916748ef-f6e9-45e0-8c45-476076c987fe",
+      "userId": "u3",
+      "title": "Rent due soon",
+      "body": "December 2026 rent for The Fern House is due on day 3.",
+      "date": "2026-12-17T16:52:11.990Z",
+      "read": false
+    },
+    {
+      "id": "f8f9ff0d-94c0-4400-b5b7-df9bb5910ecc",
+      "userId": "u3",
+      "title": "Rent due soon",
+      "body": "December 2026 rent is due on day 3.",
+      "date": "2026-12-17T16:33:42.456Z",
+      "read": false
+    }
+  ],
+  "verifications": [
+    {
+      "id": "d5fc4a16-c80f-4e0d-b9d0-8e23af8a7e72",
+      "userId": "u1",
+      "kind": "identity",
+      "status": "pending",
+      "metadata": {
+        "fileName": ""
+      },
+      "createdAt": "2026-12-17T17:16:07.312Z"
+    }
+  ],
+  "tokens": {
+    "f692a94d9f61616b468cd50ea72c8c91ffa7fbb9d4f265f5": "u1",
+    "8ef2ae631408c221a6c4a1565f50116b82587fa9a393e626": "u1"
+  },
+  "messages": [],
+  "visits": [
+    {
+      "id": "af356641-efc6-4941-a023-9ee770176850",
+      "requester": "u1",
+      "targetUserId": null,
+      "listingId": "p1",
+      "date": "2026-12-19",
+      "time": "Morning",
+      "note": "",
+      "status": "requested",
+      "createdAt": "2026-12-17T17:17:25.826Z"
+    },
+    {
+      "id": "7ce1881e-140d-4418-a0e8-7aca4a1496b3",
+      "requester": "u1",
+      "targetUserId": null,
+      "listingId": "p1",
+      "date": "2026-12-18",
+      "time": "Morning",
+      "note": "plzz",
+      "status": "requested",
+      "createdAt": "2026-12-17T17:16:45.929Z"
+    }
+  ],
+  "reports": [],
+  "settlements": [],
+  "subscriptions": [],
+  "households": [
+    {
+      "id": "h1",
+      "name": "The Fern House",
+      "propertyId": "p1",
+      "members": [
+        "u1",
+        "u2",
+        "u3"
+      ],
+      "rent": 55500,
+      "dueDay": 3
+    }
+  ]
+}

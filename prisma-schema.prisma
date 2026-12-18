@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum UserRole {
+  STUDENT
+  PROFESSIONAL
+  OWNER
+  PG_OPERATOR
+  ADMIN
+}
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+enum PaymentStatus {
+  DUE
+  OVERDUE
+  RECORDED
+  ACKNOWLEDGED
+  PROCESSED
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  passwordHash String
+  name String
+  role UserRole @default(STUDENT)
+  emailVerifiedAt DateTime?
+  profile UserProfile?
+  listings Listing[]
+  expenseShares ExpenseShare[]
+  memberships HouseholdMember[]
+  expenses Expense[]
+  rentPayments RentPayment[]
+  verifications Verification[]
+  notifications Notification[]
+  sentMessages Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  visitsRequested Visit[] @relation("VisitRequester")
+  visitsReceived Visit[] @relation("VisitRecipient")
+  agreementsAccepted AgreementAcceptance[]
+  subscriptions Subscription[]
+  reports Report[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model UserProfile {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photoUrl String?
+  age Int?
+  occupation String?
+  organization String?
+  monthlyBudget Int?
+  preferredLocality String?
+  sleepCycle String?
+  cleanliness String?
+  foodPreference String?
+  smokingPreference String?
+  drinkingPreference String?
+  guestPolicy String?
+  noisePreference String?
+  updatedAt DateTime @updatedAt
+}
+model Listing {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id])
+  title String
+  description String
+  type String
+  locality String
+  city String
+  rent Int
+  deposit Int
+  utilities Int @default(0)
+  roomsAvailable Int @default(1)
+  photos Json
+  videoUrl String?
+  geoMetadata Json?
+  documentStatus ReviewStatus @default(PENDING)
+  ownerStatus ReviewStatus @default(PENDING)
+  status ReviewStatus @default(PENDING)
+  verifiedAt DateTime?
+  visits Visit[]
+  reports Report[]
+  households Household[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([city, locality, rent, status])
+}
+model Household {
+  id String @id @default(cuid())
+  name String
+  listingId String
+  listing Listing @relation(fields: [listingId], references: [id])
+  rent Int
+  dueDay Int @default(1)
+  members HouseholdMember[]
+  expenses Expense[]
+  rentPayments RentPayment[]
+  agreements Agreement[]
+  createdAt DateTime @default(now())
+}
+model HouseholdMember {
+  householdId String
+  userId String
+  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt DateTime @default(now())
+  @@id([householdId, userId])
+}
+model Expense {
+  id String @id @default(cuid())
+  householdId String
+  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  createdById String
+  createdBy User @relation(fields: [createdById], references: [id])
+  title String
+  category String
+  amount Int
+  splitMethod String
+  receiptObjectKey String?
+  shares ExpenseShare[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([householdId, createdAt])
+}
+model ExpenseShare {
+  expenseId String
+  userId String
+  amount Int
+  settledAt DateTime?
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([expenseId, userId])
+}
+model RentPayment {
+  id String @id @default(cuid())
+  householdId String
+  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  period String
+  amount Int
+  status PaymentStatus @default(DUE)
+  recordedAt DateTime?
+  acknowledgedAt DateTime?
+  processorReference String?
+  createdAt DateTime @default(now())
+  @@unique([householdId, userId, period])
+}
+model Agreement {
+  id String @id @default(cuid())
+  householdId String
+  household Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  version Int
+  terms Json
+  status String @default("DRAFT")
+  acceptances AgreementAcceptance[]
+  createdAt DateTime @default(now())
+  @@unique([householdId, version])
+}
+model AgreementAcceptance {
+  agreementId String
+  userId String
+  acceptedAt DateTime
+  agreement Agreement @relation(fields: [agreementId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([agreementId, userId])
+}
+model MatchInterest {
+  id String @id @default(cuid())
+  fromUserId String
+  toUserId String
+  status String @default("PENDING")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([fromUserId, toUserId])
+}
+model Message {
+  id String @id @default(cuid())
+  fromUserId String
+  toUserId String
+  sender User @relation("SentMessages", fields: [fromUserId], references: [id], onDelete: Cascade)
+  recipient User @relation("ReceivedMessages", fields: [toUserId], references: [id], onDelete: Cascade)
+  body String
+  createdAt DateTime @default(now())
+  @@index([fromUserId, toUserId, createdAt])
+}
+model Visit {
+  id String @id @default(cuid())
+  requesterId String
+  recipientId String?
+  listingId String?
+  requester User @relation("VisitRequester", fields: [requesterId], references: [id])
+  recipient User? @relation("VisitRecipient", fields: [recipientId], references: [id])
+  listing Listing? @relation(fields: [listingId], references: [id])
+  startsAt DateTime
+  note String?
+  status String @default("REQUESTED")
+  createdAt DateTime @default(now())
+}
+model Verification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind String
+  status ReviewStatus @default(PENDING)
+  objectKey String?
+  reviewerId String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title String
+  body String
+  readAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Subscription {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan String
+  status String
+  processorReference String?
+  currentPeriodEnd DateTime?
+  createdAt DateTime @default(now())
+}
+model Report {
+  id String @id @default(cuid())
+  listingId String
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  reason String
+  status String @default("OPEN")
+  createdAt DateTime @default(now())
+  resolvedAt DateTime?
+}
+
+
+
